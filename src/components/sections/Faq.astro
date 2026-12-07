@@ -1,0 +1,48 @@
+---
+// #faq — accordion on native <details>: works from the keyboard and without JS; open/closed state is announced (R-UX-14).
+import Section from "../Section.astro";
+import Icon from "../Icon.astro";
+import { faq } from "../../data/faq";
+---
+<Section id="faq" class="faq section" rec="R-UX-14">
+  <div class="container faq__grid">
+    <h2 class="h2 faq__title">Питання</h2>
+    <div class="faq__list">
+      {faq.map((f) => (
+        <details class="qa">
+          <summary class="qa__q"><span>{f.q}</span><Icon name="chevron" size={24} class="qa__icon" /></summary>
+          <div class="qa__a"><p>{f.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<style>
+  .faq { background: var(--color-bg); }
+  .faq__grid { display: grid; gap: var(--s-4); }
+  .faq__list { border-top: var(--border) solid var(--color-line); }
+  .qa { border-bottom: 1px solid var(--color-text-muted); }
+  .qa__q {
+    list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s-2);
+    min-height: var(--tap); padding-block: var(--s-3); cursor: pointer;
+    font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.25;
+  }
+  .qa__q::-webkit-details-marker { display: none; }
+  .qa__q:hover { color: var(--color-link); }
+  .qa__icon { flex: none; transition: transform 250ms var(--ease-out); }
+  .qa[open] .qa__icon { transform: rotate(180deg); }
+  .qa__a { padding-bottom: var(--s-3); max-width: var(--measure); color: var(--color-text-muted); }
+  /* Motion 5: the answer eases in when opened */
+  .qa[open] .qa__a { animation: qa-in 250ms var(--ease-out); }
+  @keyframes qa-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .qa[open] .qa__a { animation: none; }
+    .qa__icon { transition: none; }
+  }
+  @media (min-width: 1024px) {
+    .faq__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .faq__title { grid-column: 1 / span 4; }
+    .faq__list { grid-column: 5 / span 8; }
+  }
+</style>

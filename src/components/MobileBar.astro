@@ -1,0 +1,20 @@
+---
+// Fixed bottom bar on phones and tablets (concept §5.6, R-UX-03): «Подзвонити» + «Записатися». No other floating buttons.
+import Icon from "./Icon.astro";
+import { phones, telHref } from "../data/site";
+---
+<div class="bar on-dark" data-rec="R-UX-03">
+  <a class="btn btn--primary bar__btn" href={telHref(phones.main)}><Icon name="phone" class="btn__icon" />Подзвонити</a>
+  <a class="btn btn--secondary bar__btn" href="#zapys">Записатися</a>
+</div>
+
+<style>
+  .bar {
+    position: fixed; inset: auto 0 0 0; z-index: 40; height: var(--bar-h);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-1);
+    padding: var(--s-1) var(--space); padding-bottom: max(var(--s-1), env(safe-area-inset-bottom));
+    background: var(--color-dark);
+  }
+  .bar__btn { min-height: 48px; padding-inline: var(--s-1); font-size: 1rem; }
+  @media (min-width: 1024px) { .bar { display: none; } }
+</style>

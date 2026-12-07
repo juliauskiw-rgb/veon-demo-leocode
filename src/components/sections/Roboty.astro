@@ -1,0 +1,114 @@
+---
+// #roboty — students' work from the client's site, a horizontal strip: swipe + buttons, no autoplay (R-UX-08).
+import { Picture } from "astro:assets";
+import Section from "../Section.astro";
+import Icon from "../Icon.astro";
+import FutureLink from "../FutureLink.astro";
+import { FUTURE_NOTE } from "../../data/site";
+import w3d from "../../assets/client/works_3d_3d_1.jpeg";
+import wUx from "../../assets/client/works_ux_ux_ui_1.png";
+import wPy from "../../assets/client/works_python_python_1.jpeg";
+import wCanva from "../../assets/client/works_ux_ux_ui_2.jpg";
+import wScene from "../../assets/client/works_3d_3d_6.png";
+
+const works = [
+  { img: w3d, dir: "3D-моделювання", title: "3D-макет інтерʼєру" },
+  { img: wUx, dir: "UI/UX Figma", title: "UI-концепт товарної сторінки" },
+  { img: wPy, dir: "Python", title: "Калькулятор з базовою логікою" },
+  { img: wCanva, dir: "Canva", title: "Типографічний постер про Василя Стуса" },
+  { img: wScene, dir: "Комплексна програма", title: "Велика 3D-сцена для портфоліо" },
+];
+---
+<Section id="roboty" class="roboty section" rec="R-UX-08">
+  <div class="container">
+    <div class="roboty__head">
+      <div class="section__head">
+        <h2 class="h2">Роботи учнів</h2>
+        <p class="lead muted">Що діти роблять на заняттях: 3D, інтерфейси, код, дизайн.</p>
+      </div>
+      <div class="roboty__nav" data-strip-nav hidden>
+        <button class="roboty__btn" type="button" data-dir="-1" aria-label="Попередня робота"><Icon name="back" size={24} /></button>
+        <button class="roboty__btn" type="button" data-dir="1" aria-label="Наступна робота"><Icon name="next" size={24} /></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="roboty__viewport">
+    <ul class="roboty__track" role="list" data-strip tabindex="0" aria-label="Роботи учнів, прокрутка вбік">
+      {works.map((w) => (
+        <li class="work">
+          <div class="work__frame">
+            <Picture src={w.img} formats={["avif", "webp"]} widths={[320, 480, 720].filter((x) => x <= w.img.width).concat(w.img.width < 320 ? [w.img.width] : [])} sizes="(min-width: 1024px) 380px, 78vw" alt={w.title} loading="lazy" />
+          </div>
+          <p class="work__dir">{w.dir}</p>
+          <p class="work__title">{w.title}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="container roboty__more">
+    <FutureLink note={FUTURE_NOTE}>Усі роботи учнів</FutureLink>
+  </div>
+</Section>
+
+<script>
+  // Back/next buttons scroll the strip by one card; they appear only when JS runs (swipe and scroll work without it).
+  document.querySelectorAll<HTMLElement>("[data-strip-nav]").forEach((nav) => {
+    const track = nav.closest("section")?.querySelector<HTMLElement>("[data-strip]");
+    if (!track) return;
+    nav.hidden = false;
+    const btns = nav.querySelectorAll<HTMLButtonElement>("button");
+    const update = () => {
+      btns[0].disabled = track.scrollLeft <= 2;
+      btns[1].disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    };
+    btns.forEach((b) => b.addEventListener("click", () => {
+      const card = track.querySelector<HTMLElement>("li");
+      const step = card ? card.getBoundingClientRect().width + 24 : track.clientWidth * 0.8;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      track.scrollBy({ left: Number(b.dataset.dir) * step, behavior: reduce ? "auto" : "smooth" });
+    }));
+    track.addEventListener("scroll", update, { passive: true });
+    update();
+  });
+</script>
+
+<style>
+  .roboty { background: var(--color-surface); }
+  .roboty__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-2) var(--s-4); }
+  .roboty__nav { display: flex; gap: var(--s-1); margin-bottom: var(--s-5); }
+  .roboty__nav[hidden] { display: none; }
+  .roboty__btn {
+    display: inline-grid; place-items: center; width: var(--btn-h); height: var(--btn-h);
+    border: var(--border) solid var(--color-line); border-radius: var(--radius); background: transparent; color: var(--color-text); cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .roboty__btn:hover:not(:disabled) { background: var(--color-brand); }
+  .roboty__btn:disabled { opacity: .35; cursor: default; }
+
+  .roboty__viewport { width: min(100%, calc(var(--container) + 2 * var(--space))); margin-inline: auto; }
+  .roboty__track {
+    list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 420px); gap: var(--gutter);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    padding: 0 var(--space) var(--s-2); scroll-padding-inline: var(--space);
+    scrollbar-width: thin; scrollbar-color: var(--color-text-muted) transparent;
+  }
+  @media (min-width: 768px) { .roboty__track { grid-auto-columns: calc((100% - 2 * var(--gutter)) / 2.17); } }
+  @media (min-width: 1024px) { .roboty__track { grid-auto-columns: calc((100% - 3 * var(--gutter)) / 3.17); } }
+  .roboty__track:focus-visible { outline-offset: -3px; }
+  .work { scroll-snap-align: start; display: grid; gap: var(--s-1); align-content: start; }
+  .work__frame {
+    aspect-ratio: 4 / 3; border-radius: var(--radius-photo); overflow: hidden;
+    background: var(--color-surface-quiet); display: grid; place-items: center;
+  }
+  .work__frame :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 400ms var(--ease-out); }
+  .work:hover .work__frame :global(img) { transform: scale(1.03); }
+  .work__dir { font-size: var(--fs-small); font-weight: 600; color: var(--color-link); margin-top: var(--s-1); }
+  .work__title { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
+  .roboty__more { margin-top: var(--s-4); }
+
+  @media (hover: none), (prefers-reduced-motion: reduce) {
+    .work:hover .work__frame :global(img) { transform: none; }
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+// #podii — workshops and camps as two rows, not cards (R-UX-07). No dates, counters or workshop prices (C-008).
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import { FUTURE_NOTE, phones, telHref } from "../../data/site";
+const topics = ["Веб-розробка з нуля", "Python для початківців", "Розробка мобільних додатків", "Робототехніка та Arduino", "Штучний інтелект та ChatGPT", "Дизайн та UI/UX"];
+---
+<Section id="podii" class="podii section" rec="R-UX-07,R-UX-05,R-SEO-06">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="h2">Воркшопи й табори</h2>
+      <p class="lead">Актуальні дати&nbsp;— за телефоном <a class="phone-link" href={telHref(phones.main)}>{phones.main.display}</a></p>
+    </div>
+
+    <div class="row">
+      <h3 class="h3 row__title">Воркшопи</h3>
+      <div class="row__body">
+        <p>Одноденні інтенсиви для дітей 7–15 років: 4–6 годин, групи до 10–12 дітей. Обладнання надаємо, після воркшопу&nbsp;— іменний сертифікат. У вихідні й на канікулах.</p>
+        <ul class="row__topics" role="list">{topics.map((t) => <li>{t}</li>)}</ul>
+        <FutureLink note={FUTURE_NOTE}>Розклад воркшопів</FutureLink>
+      </div>
+    </div>
+
+    <div class="row">
+      <h3 class="h3 row__title">Табори і майстер-класи</h3>
+      <div class="row__body">
+        <p>Літні й зимові ІТ-табори для дітей 7–15 років у Львові: повний день, пн–пт 09:00–18:00. По неділях&nbsp;— майстер-класи.</p>
+        <FutureLink note={FUTURE_NOTE}>Табори</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .podii { background: var(--color-bg); }
+  .podii .section__head .phone-link { font-size: inherit; }
+  .row { display: grid; gap: var(--s-2); padding-block: var(--s-4); border-top: var(--border) solid var(--color-line); }
+  .row:last-child { padding-bottom: 0; }
+  .row__body { display: grid; gap: var(--s-3); justify-items: start; max-width: var(--measure); }
+  .row__topics { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-1); }
+  .row__topics li { padding: var(--s-1) var(--s-2); background: var(--color-surface); border-radius: var(--radius); font-size: var(--fs-small); font-weight: 500; }
+  @media (min-width: 1024px) {
+    .row { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .row__title { grid-column: 1 / span 4; }
+    .row__body { grid-column: 5 / span 8; }
+  }
+</style>

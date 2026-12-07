@@ -1,0 +1,79 @@
+---
+// #top — first screen (concept §5.5 / §5.6): solid brand field, H1 left, vertical simulator photo standing on the bottom edge.
+import Section from "../Section.astro";
+import CtaRow from "../CtaRow.astro";
+import ArtPicture from "../ArtPicture.astro";
+import heroWide from "../../assets/client/hero-simulator-4x5.jpg";
+import heroNarrow from "../../assets/client/hero-simulator-16x9.jpg";
+---
+<Section id="top" class="hero" rec="R-UX-01,R-UX-03">
+  <div class="hero__inner container">
+    <div class="hero__text">
+      <h1 class="hero__title" data-rec="R-SEO-02,R-SEO-10">IT-курси і дрони для дітей 7–15 років у Львові</h1>
+      <p class="hero__lead">Безкоштовне пробне заняття&nbsp;— 1&nbsp;година: тест, <span class="nowrap">3D-ферма</span> і демо-політ дрона у&nbsp;<span class="nowrap">VR-окулярах</span>. Батькам&nbsp;— екскурсія.</p>
+      <div class="hero__cta" data-rec="R-UX-01">
+        <CtaRow rec="R-UX-01" block />
+      </div>
+      <p class="hero__fact">Львів: Мазепи, 25Д і Наукова, 49&nbsp;— та онлайн</p>
+    </div>
+    <figure class="hero__photo" data-rec="R-SP-01,R-SP-04,R-SEO-10">
+      <ArtPicture
+        narrow={heroNarrow}
+        wide={heroWide}
+        breakpoint={1024}
+        alt="Хлопчик з пультом керує дроном на симуляторі польоту в класі LEOCODE"
+        sizesNarrow="100vw"
+        sizesWide="(min-width: 1440px) 520px, 36vw"
+        widths={[480, 768, 1024, 1200, 1600]}
+        eager
+      />
+    </figure>
+  </div>
+</Section>
+
+<style>
+  .hero { background: var(--color-brand); color: var(--color-text); overflow: hidden; }
+  .hero__inner { display: grid; gap: var(--s-4); padding-top: var(--s-4); }
+  .hero__text { display: grid; gap: var(--s-2); align-content: start; }
+  .hero__fact { font-size: var(--fs-small); font-weight: 500; margin-top: var(--s-1); }
+  .hero__title { font-size: var(--fs-h1); font-weight: 800; line-height: 1; letter-spacing: -0.02em; max-width: 14ch; }
+  .hero__lead { font-size: var(--fs-lead); font-weight: 500; line-height: 1.45; max-width: 34rem; }
+  .hero__cta { margin-top: var(--s-1); }
+  .hero__cta :global(.cta-row) { flex-direction: column; align-items: stretch; gap: var(--s-1); }
+  .hero__cta :global(.phone-link) { justify-content: center; font-size: 1.25rem; }
+
+  /* 390: full-bleed 16:9 strip under the number; its top shows above the fold as an invitation to scroll. */
+  .hero__photo { margin: 0 calc(-1 * var(--space)); }
+  .hero__photo :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+  /* Motion 1: the photo "takes off" — revealed bottom-up once on load. Text and CTA are never animated. */
+  .hero__photo :global(picture) { display: block; animation: hero-rise 500ms var(--ease-out) both; }
+  @keyframes hero-rise {
+    from { clip-path: inset(100% 0 0 0); opacity: 0; }
+    to { clip-path: inset(0 0 0 0); opacity: 1; }
+  }
+
+  @media (min-width: 768px) {
+    .hero__inner { padding-top: var(--s-5); }
+    .hero__cta :global(.cta-row) { flex-direction: row; align-items: center; gap: var(--s-2) var(--s-3); }
+    .hero__photo { margin: 0; }
+    .hero__photo :global(img) { border-radius: var(--radius-photo) var(--radius-photo) 0 0; }
+  }
+
+  @media (min-width: 1024px) {
+    .hero__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      padding-top: 0;
+      min-height: clamp(560px, calc(100svh - var(--header-h) - 96px), 700px);
+    }
+    .hero__text { grid-column: 1 / span 7; align-self: center; padding-block: var(--s-5); gap: var(--s-3); }
+    .hero__photo { grid-column: 8 / span 5; align-self: end; padding-top: var(--s-5); }
+    .hero__photo :global(img) { aspect-ratio: 4 / 5; max-height: calc(100svh - var(--header-h) - 120px); min-height: 480px; }
+    .hero__photo :global(picture) { animation-duration: 800ms; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__photo :global(picture) { animation: none; }
+  }
+</style>

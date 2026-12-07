@@ -1,0 +1,122 @@
+---
+// Dark sticky header (concept §5.5–5.7): original white logo → #top, 7 anchors, general line as text, «Записатися».
+// Below 1200px the menu folds into a <details> burger that works without JS.
+import logo from "../assets/client/new_logo.svg";
+import Icon from "./Icon.astro";
+import { nav, phones, locations, telHref } from "../data/site";
+---
+<header class="header on-dark" data-rec="R-UX-01,R-UX-04">
+  <div class="header__inner container">
+    <a class="header__logo" href="#top" aria-label="LEOCODE — на початок сторінки">
+      <img src={logo.src} width="196" height="28" alt="LEOCODE" />
+    </a>
+
+    <nav class="header__nav" aria-label="Розділи сторінки" data-rec="R-SEO-04">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a class="header__phone" href={telHref(phones.main)}>{phones.main.display}</a>
+      <a class="header__icon-btn header__call" href={telHref(phones.main)} aria-label={`Подзвонити: ${phones.main.display}`}>
+        <Icon name="phone" size={22} />
+      </a>
+      <a class="btn btn--primary header__cta" href="#zapys">Записатися</a>
+
+      <details class="menu" data-menu>
+        <summary class="header__icon-btn menu__toggle" aria-label="Меню">
+          <Icon name="menu" size={24} class="menu__open" />
+          <Icon name="close" size={24} class="menu__close" />
+        </summary>
+        <div class="menu__panel">
+          <nav aria-label="Меню сторінки">
+            <ul class="menu__list">
+              {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            </ul>
+          </nav>
+          <div class="menu__phones">
+            <a class="menu__phone" href={telHref(phones.main)}><span>{phones.main.label}</span>{phones.main.display}</a>
+            {locations.map((l) => (
+              <a class="menu__phone" href={telHref(l.phone)}><span>{l.street}</span>{l.phone.display}</a>
+            ))}
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Close the burger after choosing a section (anchors) or pressing Escape.
+  const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
+  if (menu) {
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { menu.open = false; }));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary")?.focus(); }
+    });
+  }
+</script>
+
+<style>
+  .header { position: sticky; top: 0; z-index: 50; background: var(--color-dark); color: var(--color-on-dark); }
+  .header__inner { display: flex; align-items: center; gap: var(--s-3); height: var(--header-h); }
+  .header__logo { display: inline-flex; align-items: center; min-height: var(--tap); flex: none; }
+  .header__logo img { width: auto; height: 22px; }
+  .header__nav { display: none; }
+  .header__actions { display: flex; align-items: center; gap: var(--s-1); margin-left: auto; }
+  .header__phone, .header__cta { display: none; }
+  .header__icon-btn {
+    display: inline-grid; place-items: center; width: var(--tap); height: var(--tap);
+    border-radius: var(--radius); color: var(--color-on-dark); cursor: pointer;
+  }
+  .header__icon-btn:hover { color: var(--color-link-on-dark); }
+
+  .menu > summary { list-style: none; }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu__close { display: none; }
+  .menu:not([open]) .menu__panel { display: none; }
+  .menu[open] .menu__open { display: none; }
+  .menu[open] .menu__close { display: block; }
+  .menu__panel {
+    position: absolute; left: 0; right: 0; top: var(--header-h);
+    max-height: calc(100dvh - var(--header-h)); overflow-y: auto;
+    background: var(--color-dark); border-top: 1px solid var(--color-text-muted);
+    padding: var(--s-2) var(--space) var(--s-4);
+  }
+  .menu__list { list-style: none; display: grid; }
+  .menu__list a {
+    display: flex; align-items: center; min-height: 52px;
+    font-family: var(--font-display); font-size: 1.375rem; font-weight: 700; text-decoration: none; white-space: nowrap;
+    border-bottom: 1px solid var(--color-text-muted);
+  }
+  .menu__list a:hover { color: var(--color-link-on-dark); }
+  .menu__phones { display: grid; gap: var(--s-2); margin-top: var(--s-4); }
+  .menu__phone { display: grid; gap: 2px; min-height: var(--tap); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+  .menu__phone span { font-family: var(--font-body); font-weight: 500; font-size: var(--fs-small); color: var(--color-link-on-dark); }
+
+  @media (min-width: 768px) {
+    .header__logo img { height: 26px; }
+    .header__phone { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--s-1); font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; font-variant-numeric: tabular-nums; text-decoration: none; }
+    .header__phone:hover { color: var(--color-link-on-dark); text-decoration: underline; text-underline-offset: 4px; }
+    .header__call { display: none; }
+    .header__cta { display: inline-flex; min-height: var(--tap); padding-inline: var(--s-3); margin-left: var(--s-1); }
+    .menu__panel { left: auto; width: min(420px, 100%); border-left: 1px solid var(--color-text-muted); }
+  }
+  @media (min-width: 1200px) {
+    .header__inner { gap: var(--s-4); }
+    .header__logo img { height: 28px; }
+    .header__nav { display: block; }
+    .header__nav ul { list-style: none; display: flex; gap: var(--s-3); }
+    .header__nav a { display: inline-flex; align-items: center; min-height: var(--tap); font-size: 0.9375rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+    .header__nav a:hover { color: var(--color-link-on-dark); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+    .menu { display: none; }
+  }
+  @media (min-width: 1200px) and (max-width: 1439px) {
+    .header__inner { width: min(100% - 2 * var(--s-3), var(--container)); gap: var(--s-3); }
+    .header__logo img { height: 24px; }
+    .header__nav ul { gap: var(--s-2); }
+    .header__nav a { font-size: 0.875rem; }
+    .header__cta { padding-inline: var(--s-2); }
+  }
+</style>

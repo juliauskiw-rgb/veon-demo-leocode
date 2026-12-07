@@ -1,0 +1,74 @@
+---
+// LEOCODE homepage (DEMO) — design/concept.md, ux/demo-home.md. Only this page exists; future pages are FutureLink.
+import { getImage } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import Hero from "../components/sections/Hero.astro";
+import Probne from "../components/sections/Probne.astro";
+import Napriamy from "../components/sections/Napriamy.astro";
+import Navchannia from "../components/sections/Navchannia.astro";
+import Onlain from "../components/sections/Onlain.astro";
+import Roboty from "../components/sections/Roboty.astro";
+import Bezpeka from "../components/sections/Bezpeka.astro";
+import Zapys from "../components/sections/Zapys.astro";
+import Podii from "../components/sections/Podii.astro";
+import Shkolam from "../components/sections/Shkolam.astro";
+import Faq from "../components/sections/Faq.astro";
+import heroWide from "../assets/client/hero-simulator-4x5.jpg";
+import { phones, locations, socials } from "../data/site";
+import { faq } from "../data/faq";
+
+const title = "IT-курси і школа дронів для дітей 7–15 років у Львові | LEOCODE";
+const description = "Безкоштовне пробне заняття за 1 годину: тест, 3D-ферма і демо-політ дрона у VR. Дві локації у Львові — Мазепи, 25Д і Наукова, 49 — та онлайн-навчання.";
+
+// Preload the wide hero photo only from 1024px (on phones the LCP element is the H1 text).
+const preloadWidths = [480, 768, 1024, 1200];
+const preload = await Promise.all(preloadWidths.map((w) => getImage({ src: heroWide, width: w, format: "avif", quality: 60 })));
+const preloadSet = preload.map((im, i) => `${im.src} ${preloadWidths[i]}w`).join(", ");
+
+// Structured data (concept §5.12): no url/logo of the current domain, no aggregateRating (no confirmed reviews).
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    name: "LEOCODE",
+    description: "IT-курси і школа дронів для дітей 7–15 років у Львові, онлайн-навчання.",
+    telephone: phones.main.tel,
+    sameAs: socials.map((s) => s.href),
+    location: locations.map((l) => ({
+      "@type": "LocalBusiness",
+      name: `LEOCODE, ${l.street}`,
+      telephone: l.phone.tel,
+      openingHours: "Mo-Sa 10:00-20:00",
+      address: { "@type": "PostalAddress", streetAddress: l.street, addressLocality: "Львів", addressCountry: "UA" },
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+<Base lang="uk" title={title} description={description}>
+  <link slot="head" rel="preload" as="image" type="image/avif" imagesrcset={preloadSet} imagesizes="(min-width: 1440px) 520px, 36vw" media="(min-width: 1024px)" fetchpriority="high" />
+  <script slot="head" type="application/ld+json" data-rec="R-SEO-05" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Probne />
+  <Napriamy />
+  <Navchannia />
+  <Onlain />
+  <Roboty />
+  <Bezpeka />
+  <Zapys />
+  <Podii />
+  <Shkolam />
+  <Faq />
+  <Fragment slot="footer">
+    <Footer />
+    <MobileBar />
+  </Fragment>
+</Base>

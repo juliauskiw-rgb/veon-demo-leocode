@@ -1,0 +1,70 @@
+---
+// #shkolam — a separate audience with its own number (R-UX-11, R-UX-09). Prices are not published: «за телефоном для шкіл».
+import { Picture } from "astro:assets";
+import Section from "../Section.astro";
+import Icon from "../Icon.astro";
+import FutureLink from "../FutureLink.astro";
+import { FUTURE_NOTE, phones, telHref } from "../../data/site";
+import quest from "../../assets/client/mk_mk2.JPG";
+const formats = [
+  { title: "Наукові ярмарки «під ключ»", text: "Організуємо ярмарок для школи повністю." },
+  { title: "Воркшоп для 6–8 класів", text: "1,5 години, від 20 учнів. Бізнес-кейс магазину іграшок: Canva, HTML, 3D." },
+  { title: "«Науковий квест» для 1–5 класів", text: "1,5 години, від 20 учнів. 4 станції по 20 хвилин: дрони, симулятор." },
+  { title: "Майстер-класи", text: "Програмування, дрони, 3D." },
+];
+---
+<Section id="shkolam" class="shkolam section" rec="R-UX-11,R-UX-09">
+  <div class="container shkolam__grid">
+    <div class="shkolam__main">
+      <h2 class="h2">Для шкіл</h2>
+      <p class="lead">Заходи для класів у будні, пн–пт, початок о 10:00 або 12:00. Вартість і дату узгодимо за телефоном для шкіл.</p>
+      <div class="photo shkolam__photo">
+        <Picture src={quest} formats={["avif", "webp"]} widths={[480, 720, 960]} sizes="(min-width: 1024px) 520px, 100vw" alt="Майстер-клас LEOCODE для учнів у шкільному класі" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="shkolam__side">
+      <ul class="formats" role="list">
+        {formats.map((f) => (
+          <li class="format">
+            <h3 class="h3">{f.title}</h3>
+            <p class="muted">{f.text}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div class="shkolam__contact">
+        <p class="small">Телефон для шкіл</p>
+        <a class="shkolam__phone" href={telHref(phones.schools)}>{phones.schools.display}</a>
+        <div class="cta-row">
+          <a class="btn btn--secondary" href={telHref(phones.schools)}><Icon name="phone" class="btn__icon" />Подзвонити для шкіл</a>
+          <FutureLink note={FUTURE_NOTE}>Детальніше для шкіл</FutureLink>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .shkolam { background: var(--color-surface-quiet); }
+  .shkolam__grid { display: grid; gap: var(--s-5); }
+  .shkolam__main { display: grid; gap: var(--s-3); align-content: start; }
+  .shkolam__photo { aspect-ratio: 4 / 3; }
+  .shkolam__side { display: grid; gap: var(--s-5); align-content: start; }
+  .formats { list-style: none; display: grid; }
+  .format { display: grid; gap: var(--s-1); padding-block: var(--s-3); border-top: var(--border) solid var(--color-line); }
+  .format:first-child { border-top: 0; padding-top: 0; }
+  .shkolam__contact { display: grid; gap: var(--s-1); justify-items: start; }
+  .shkolam__phone {
+    font-family: var(--font-display); font-weight: 700; font-size: var(--fs-phone-xl); line-height: 1.1;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+    text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; margin-bottom: var(--s-2);
+  }
+  .shkolam__phone:hover { color: var(--color-link); }
+  @media (max-width: 359px) { .shkolam__phone { font-size: 1.625rem; } }
+  @media (min-width: 1024px) {
+    .shkolam__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .shkolam__main { grid-column: 1 / span 5; }
+    .shkolam__side { grid-column: 7 / span 6; }
+  }
+</style>

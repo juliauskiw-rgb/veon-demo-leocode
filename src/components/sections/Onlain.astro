@@ -1,0 +1,90 @@
+---
+// #onlain — programmes, format and prices (products_services[2..5]); call button in the same screen (I-UX-10).
+import Section from "../Section.astro";
+import Icon from "../Icon.astro";
+import { phones, telHref } from "../../data/site";
+const programmes = [
+  { age: "7–10 років", items: ["Комп'ютерна грамотність", "Комікси в Canva", "3D у Tinkercad", "Ігри в Scratch"] },
+  { age: "11–14 років", items: ["Брендбук у Canva", "Прототипи у Figma", "3D у Tinkercad", "Сайти на HTML/CSS"] },
+];
+---
+<Section id="onlain" class="onlain section" rec="R-UX-06,R-UX-05">
+  <div class="container onlain__grid">
+    <div class="section__head onlain__head">
+      <h2 class="h2">Онлайн-навчання: програми і ціни</h2>
+      <p class="lead muted">24 заняття за 3 місяці. До 12 дітей у групі.</p>
+    </div>
+
+    <div class="onlain__programmes">
+      {programmes.map((p) => (
+        <div class="prog">
+          <h3 class="h3">Програма {p.age}</h3>
+          <ul class="prog__list">{p.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+
+    <dl class="onlain__format">
+      <div><dt>Будні</dt><dd>2 рази на тиждень по 1 годині</dd></div>
+      <div><dt>Вихідні</dt><dd>1 раз на тиждень, 2 години поспіль</dd></div>
+      <div><dt>Домашні завдання</dt><dd>Раз на 2 тижні, з перевіркою викладачем</dd></div>
+    </dl>
+
+    <div class="onlain__prices">
+      <dl class="prices">
+        <div class="price">
+          <dt>8 занять</dt>
+          <dd class="price__value">2800&nbsp;грн</dd>
+        </div>
+        <div class="price">
+          <dt>24 заняття</dt>
+          <dd class="price__value">7140&nbsp;грн</dd>
+          <dd class="price__note">знижка 15%</dd>
+        </div>
+      </dl>
+      <p class="small muted">Чи однакова ціна для обох програм, уточнимо за телефоном.</p>
+      <div class="cta-row" data-rec="R-UX-06">
+        <a class="btn btn--primary" href={telHref(phones.main)}><Icon name="phone" class="btn__icon" /><span class="btn__label-extra">Подзвонити:</span>{phones.main.display}</a>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .onlain { background: var(--color-bg); }
+  .onlain__grid { display: grid; gap: var(--s-5); }
+  .onlain__head { margin-bottom: 0; }
+  .onlain__programmes { display: grid; gap: var(--gutter); }
+  .prog { background: var(--color-surface); border-radius: var(--radius); padding: var(--s-3); display: grid; gap: var(--s-2); align-content: start; }
+  .prog__list { list-style: none; display: grid; }
+  .prog__list li { padding-block: var(--s-1); border-bottom: 1px solid var(--color-surface-quiet); }
+  .prog__list li:last-child { border-bottom: 0; }
+
+  .onlain__format { display: grid; gap: var(--s-2); margin: 0; }
+  .onlain__format div { display: grid; gap: 2px; }
+  .onlain__format dt { font-weight: 600; }
+  .onlain__format dd { margin: 0; color: var(--color-text-muted); }
+
+  .onlain__prices { display: grid; gap: var(--s-3); align-content: start; }
+  .prices { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); margin: 0; }
+  .price { display: grid; gap: 0; }
+  .price dt { font-weight: 600; }
+  .price dd { margin: 0; }
+  .price__value {
+    font-family: var(--font-display); font-weight: 800; font-size: var(--fs-phone-xl);
+    line-height: 1.05; letter-spacing: -0.02em; color: var(--color-link); font-variant-numeric: tabular-nums;
+  }
+  .price__note { font-size: var(--fs-small); font-weight: 600; color: var(--color-text-muted); }
+
+  @media (min-width: 768px) {
+    .onlain__programmes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .onlain__format { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  }
+  @media (min-width: 1024px) {
+    .onlain__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .onlain__head { grid-column: 1 / -1; }
+    .onlain__programmes { grid-column: 1 / span 7; grid-row: 2; }
+    .onlain__format { grid-column: 1 / span 7; grid-row: 3; }
+    .onlain__prices { grid-column: 9 / span 4; grid-row: 2 / span 2; }
+  }
+</style>

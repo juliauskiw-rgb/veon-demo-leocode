@@ -1,0 +1,30 @@
+---
+// #navchannia — narrow brand-green band: three facts about offline learning (products_services[1]).
+// No course length and no offline prices until the client confirms them (R-UX-12, R-UX-13).
+import Section from "../Section.astro";
+---
+<Section id="navchannia" class="navchannia">
+  <div class="container navchannia__inner">
+    <h2 class="h2 navchannia__title">Як влаштоване навчання</h2>
+    <ul class="navchannia__facts" role="list">
+      <li>Офлайн без домашніх завдань</li>
+      <li>По завершенню курсу&nbsp;— сертифікат і сайт-портфоліо робіт дитини</li>
+      <li>Напрям, курс і розклад можна змінити</li>
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .navchannia { background: var(--color-brand); padding-block: var(--s-6); }
+  .navchannia__inner { display: grid; gap: var(--s-4); }
+  .navchannia__facts { list-style: none; display: grid; gap: var(--s-3); }
+  .navchannia__facts li {
+    font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 700; line-height: 1.35;
+    padding-top: var(--s-2); border-top: var(--border) solid var(--color-line);
+  }
+  @media (min-width: 1024px) {
+    .navchannia__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .navchannia__title { grid-column: 1 / span 4; }
+    .navchannia__facts { grid-column: 5 / span 8; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  }
+</style>

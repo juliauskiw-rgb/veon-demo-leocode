@@ -1,0 +1,95 @@
+---
+// #napriamy — asymmetric tiles (concept §5.4, §5.9): drone school large (the difference, C-011), IT school and online narrower.
+// Each tile: name → age → 2–4 topics → FutureLink to the future page (online links to its own block on this page).
+import { Picture } from "astro:assets";
+import Section from "../Section.astro";
+import CtaRow from "../CtaRow.astro";
+import FutureLink from "../FutureLink.astro";
+import { FUTURE_NOTE } from "../../data/site";
+import droneRoom from "../../assets/client/location_nauk_2.jpeg";
+import itClass from "../../assets/client/course.jpeg";
+import online from "../../assets/client/online-7-10.jpg";
+---
+<Section id="napriamy" class="napriamy section" rec="R-UX-04,R-UX-06">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="h2">Напрями</h2>
+      <p class="lead muted">Офлайн у двох локаціях Львова і онлайн для 7–10 та 11–14 років.</p>
+    </div>
+
+    <div class="napriamy__grid">
+      <article class="dir dir--lg">
+        <div class="photo dir__photo">
+          <Picture src={droneRoom} formats={["avif", "webp"]} widths={[480, 720, 960]} sizes="(min-width: 1024px) 700px, 100vw" alt="Клас симуляторів польоту дронів у LEOCODE" loading="lazy" />
+        </div>
+        <div class="dir__body">
+          <h3 class="h3 dir__title">Школа дронів</h3>
+          <p class="dir__age">Для дітей, вікову групу підкажемо за телефоном</p>
+          <p class="dir__topics">Дрони, симулятор польоту, 3D</p>
+          <FutureLink note={FUTURE_NOTE}>Про школу дронів</FutureLink>
+        </div>
+      </article>
+
+      <article class="dir">
+        <div class="photo dir__photo">
+          <Picture src={itClass} formats={["avif", "webp"]} widths={[360, 560, 800]} sizes="(min-width: 1024px) 500px, 100vw" alt="Учень за комп'ютером на занятті з 3D-моделювання" loading="lazy" />
+        </div>
+        <div class="dir__body">
+          <h3 class="h3 dir__title">ІТ-школа офлайн</h3>
+          <p class="dir__age">7–15 років</p>
+          <p class="dir__topics">Scratch, Python, Figma, 3D у Tinkercad і Blockbench</p>
+          <FutureLink note={FUTURE_NOTE}>Про ІТ-школу</FutureLink>
+        </div>
+      </article>
+
+      <article class="dir">
+        <div class="photo dir__photo">
+          <Picture src={online} formats={["avif", "webp"]} widths={[360, 560, 800]} sizes="(min-width: 1024px) 500px, 100vw" alt="Дитина на онлайн-занятті вдома за ноутбуком" loading="lazy" />
+        </div>
+        <div class="dir__body">
+          <h3 class="h3 dir__title">Онлайн</h3>
+          <p class="dir__age">7–10 і 11–14 років</p>
+          <p class="dir__topics">Canva, Tinkercad, Scratch, Figma, HTML/CSS</p>
+          <a class="text-link dir__link" href="#onlain">Програми і ціни</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="napriamy__cta">
+      <CtaRow rec="R-UX-06" />
+    </div>
+  </div>
+</Section>
+
+<style>
+  .napriamy { background: var(--color-surface); }
+  .napriamy__grid { display: grid; gap: var(--s-5) var(--gutter); }
+  .dir { display: grid; gap: var(--s-2); align-content: start; }
+  .dir__photo { aspect-ratio: 4 / 3; }
+  .dir__photo :global(img) { transition: transform 400ms var(--ease-out); }
+  .dir:hover .dir__photo :global(img), .dir:focus-within .dir__photo :global(img) { transform: scale(1.03); }
+  .dir__body { display: grid; gap: var(--s-1); justify-items: start; }
+  .dir__age { font-weight: 600; color: var(--color-link); }
+  .dir__topics { color: var(--color-text-muted); margin-bottom: var(--s-1); }
+  .dir__link { display: inline-flex; align-items: center; min-height: var(--tap); }
+  .napriamy__cta { margin-top: var(--s-5); }
+
+  @media (min-width: 768px) {
+    .napriamy__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dir--lg { grid-column: 1 / -1; }
+    .dir--lg .dir__photo { aspect-ratio: 16 / 9; }
+  }
+  @media (min-width: 1024px) {
+    .napriamy__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 1fr 1fr; }
+    .dir--lg { grid-column: 1 / span 7; grid-row: 1 / span 2; }
+    .dir--lg .dir__photo { aspect-ratio: 4 / 3; }
+    .dir--lg .dir__title { font-size: var(--fs-h2); }
+    .dir:not(.dir--lg) { grid-column: 8 / span 5; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; align-content: stretch; column-gap: var(--gutter); }
+    .dir:not(.dir--lg) .dir__photo { aspect-ratio: auto; position: relative; min-height: 0; }
+    .dir:not(.dir--lg) .dir__photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .dir:not(.dir--lg) .dir__body { align-content: center; }
+  }
+  @media (hover: none), (prefers-reduced-motion: reduce) {
+    .dir:hover .dir__photo :global(img), .dir:focus-within .dir__photo :global(img) { transform: none; }
+  }
+</style>

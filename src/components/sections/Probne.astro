@@ -1,0 +1,92 @@
+---
+// #probne — signature (concept §5.8): the big green figure «1 година» and the four things that fit into it.
+// Order and minutes inside the hour are not stated on the client's site, so the tiles carry no numbers.
+import { Picture } from "astro:assets";
+import Section from "../Section.astro";
+import CtaRow from "../CtaRow.astro";
+import drone from "../../assets/client/drone.jpeg";
+import classroom from "../../assets/client/location_maz_3.jpeg";
+---
+<Section id="probne" class="probne section" rec="R-UX-02,R-UX-06">
+  <div class="container probne__grid">
+    <div class="probne__intro">
+      <h2 class="h2">Як проходить пробне заняття</h2>
+      <p class="probne__figure" data-reveal>
+        <span class="visually-hidden">1 година</span>
+        <span class="probne__num" aria-hidden="true">1</span>
+        <span class="probne__word" aria-hidden="true">година</span>
+      </p>
+      <p class="lead">Безкоштовно. Дитина пробує, батьки дивляться, як усе влаштовано.</p>
+    </div>
+
+    <ul class="probne__tiles" role="list">
+      <li class="tile tile--type" data-reveal style="--reveal-delay:80ms">
+        <span class="tile__word" aria-hidden="true">Тест</span>
+        <h3 class="h3">Тест комп'ютерної грамотності та схильностей</h3>
+        <p class="muted">Допомагає зрозуміти, з якого напряму дитині почати.</p>
+      </li>
+      <li class="tile tile--photo" data-reveal style="--reveal-delay:160ms">
+        <div class="photo tile__photo">
+          <Picture src={drone} formats={["avif", "webp"]} widths={[360, 560, 800]} sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 100vw" alt="Дитина з пультом за симулятором польоту дрона" loading="lazy" />
+        </div>
+        <h3 class="h3">Демо-політ дрона у VR-окулярах</h3>
+      </li>
+      <li class="tile tile--type tile--green" data-reveal style="--reveal-delay:240ms">
+        <span class="tile__word" aria-hidden="true">3D</span>
+        <h3 class="h3">3D-ферма</h3>
+        <p>Знайомство з 3D-фермою під час екскурсії простором.</p>
+      </li>
+      <li class="tile tile--photo" data-reveal style="--reveal-delay:320ms">
+        <div class="photo tile__photo">
+          <Picture src={classroom} formats={["avif", "webp"]} widths={[360, 560, 800]} sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 100vw" alt="Комп'ютерний клас LEOCODE з учнями за заняттям" loading="lazy" />
+        </div>
+        <h3 class="h3">Для батьків — презентація й екскурсія</h3>
+      </li>
+    </ul>
+
+    <div class="probne__cta">
+      <CtaRow rec="R-UX-06" />
+    </div>
+  </div>
+</Section>
+
+<style>
+  .probne { background: var(--color-bg); }
+  .probne__grid { display: grid; gap: var(--s-5); }
+  .probne__intro { display: grid; gap: var(--s-3); align-content: start; }
+  .probne__figure {
+    display: grid; justify-items: start; margin: 0;
+    font-family: var(--font-display); font-weight: 800; color: var(--color-link);
+    line-height: .9; letter-spacing: -0.03em;
+  }
+  .probne__num { font-size: calc(var(--fs-figure) * 1.6); line-height: .8; }
+  .probne__word { font-size: calc(var(--fs-figure) * .6); }
+
+  .probne__tiles { list-style: none; display: grid; gap: var(--gutter); }
+  .tile { display: grid; gap: var(--s-2); align-content: start; }
+  .tile--type {
+    background: var(--color-surface); border-radius: var(--radius);
+    padding: var(--s-3); align-content: end; min-height: 15rem;
+  }
+  .tile--green { background: var(--color-brand); }
+  .tile__word {
+    font-family: var(--font-display); font-weight: 800; font-size: calc(var(--fs-figure) * .55);
+    line-height: .9; letter-spacing: -0.03em; color: var(--color-link);
+    margin-bottom: auto;
+  }
+  .tile--green .tile__word { color: var(--color-text); }
+  .tile__photo { aspect-ratio: 4 / 3; }
+  .tile__photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .probne__cta { grid-column: 1 / -1; }
+
+  @media (min-width: 640px) {
+    .probne__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .probne__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-5); }
+    .probne__intro { grid-column: 1 / span 5; align-self: start; }
+    .probne__word { font-size: min(calc(var(--fs-figure) * .6), 8.6vw); }
+    .probne__tiles { grid-column: 6 / span 7; }
+    .tile--type { min-height: 100%; }
+  }
+</style>

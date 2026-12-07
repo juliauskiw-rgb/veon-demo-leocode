@@ -1,0 +1,70 @@
+---
+// #zapys — target block (concept §5.9): general line first at 56px, two equal location columns, no form.
+import { Picture } from "astro:assets";
+import Section from "../Section.astro";
+import Icon from "../Icon.astro";
+import { phones, locations, telHref } from "../../data/site";
+import mazepy from "../../assets/client/location_maz_1.jpeg";
+import naukova from "../../assets/client/location_nauk_1.jpeg";
+const photos: Record<string, { img: typeof mazepy; alt: string }> = {
+  mazepy: { img: mazepy, alt: "Локація на вул. Мазепи, 25Д: стіна з дронами" },
+  naukova: { img: naukova, alt: "Локація на вул. Наукова, 49: комп'ютерний клас" },
+};
+---
+<Section id="zapys" class="zapys section on-dark" rec="R-UX-05,R-UX-09">
+  <div class="container zapys__grid">
+    <div class="zapys__main">
+      <h2 class="h2">Запис і локації</h2>
+      <p class="zapys__label">Загальна лінія&nbsp;— запис на безкоштовне пробне заняття</p>
+      <a class="zapys__phone" href={telHref(phones.main)}>{phones.main.display}</a>
+      <p class="zapys__note">На пробному занятті&nbsp;— екскурсія для батьків.</p>
+    </div>
+
+    <div class="zapys__locations">
+      {locations.map((l) => (
+        <article class="loc">
+          <div class="photo loc__photo">
+            <Picture src={photos[l.id].img} formats={["avif", "webp"]} widths={[360, 560, 800]} sizes="(min-width: 1024px) 300px, (min-width: 768px) 45vw, 100vw" alt={photos[l.id].alt} loading="lazy" />
+          </div>
+          <h3 class="h3">{l.street}</h3>
+          <p class="loc__hours">{l.city}, {l.hours}</p>
+          <a class="phone-link loc__phone" href={telHref(l.phone)}>{l.phone.display}</a>
+          <a class="btn btn--secondary loc__map" href={l.map} target="_blank" rel="noopener noreferrer">
+            <Icon name="map" class="btn__icon" />Показати на карті<span class="visually-hidden"> (Google Maps)</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<style>
+  .zapys { background: var(--color-dark); color: var(--color-on-dark); }
+  .zapys__grid { display: grid; gap: var(--s-6); }
+  .zapys__main { display: grid; gap: var(--s-2); align-content: start; }
+  .zapys__label { margin-top: var(--s-2); color: var(--color-link-on-dark); font-weight: 600; }
+  .zapys__phone {
+    font-family: var(--font-display); font-weight: 700; font-size: var(--fs-phone-xl); line-height: 1.05;
+    font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap;
+    text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; justify-self: start;
+    min-height: var(--tap);
+  }
+  .zapys__phone:hover { color: var(--color-link-on-dark); }
+  .zapys__note { margin-top: var(--s-2); font-size: var(--fs-lead); font-weight: 500; }
+
+  .zapys__locations { display: grid; gap: var(--s-5) var(--gutter); }
+  .loc { display: grid; gap: var(--s-1); justify-items: start; align-content: start; }
+  .loc__photo { aspect-ratio: 4 / 3; width: 100%; margin-bottom: var(--s-1); }
+  .loc__hours { color: var(--color-on-dark); }
+  .loc__phone { font-size: 1.5rem; }
+  .loc__map { margin-top: var(--s-1); }
+
+  @media (min-width: 768px) {
+    .zapys__locations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .zapys__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .zapys__main { grid-column: 1 / span 5; }
+    .zapys__locations { grid-column: 7 / span 6; }
+  }
+</style>

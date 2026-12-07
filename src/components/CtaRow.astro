@@ -1,0 +1,13 @@
+---
+// Primary action + the general line as a text link next to it (concept §5.5, R-UX-06).
+import Icon from "./Icon.astro";
+import { phones, telHref } from "../data/site";
+interface Props { label?: string; rec?: string; block?: boolean; pre?: string; }
+const { label = "Записатися на безкоштовне заняття", rec = "R-UX-06", block = true, pre = "або" } = Astro.props;
+---
+<div class="cta-row" data-rec={rec}>
+  <a class:list={["btn btn--primary", { "btn--block": block }]} href="#zapys">
+    {label}<Icon name="arrow" class="btn__icon btn__icon--arrow" />
+  </a>
+  <a class="phone-link" href={telHref(phones.main)}><span class="phone-link__pre">{pre}</span> {phones.main.display}</a>
+</div>
